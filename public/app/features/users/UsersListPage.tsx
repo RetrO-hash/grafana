@@ -3,7 +3,7 @@ import { connect, type ConnectedProps } from 'react-redux';
 
 import { type OrgRole, renderMarkdown } from '@grafana/data';
 import { config } from '@grafana/runtime';
-import { Alert } from '@grafana/ui';
+import { Alert, RenderUserContentAsHTML } from '@grafana/ui';
 import { Page } from 'app/core/components/Page/Page';
 import { contextSrv } from 'app/core/services/context_srv';
 import { type StoreState } from 'app/types/store';
@@ -111,7 +111,7 @@ export const UsersListPageUnconnected = ({
       <UsersActionBar onShowInvites={onShowInvites} showInvites={showInvites} />
       {externalUserMngInfoHtml && (
         <Alert severity="info" title="">
-          <div dangerouslySetInnerHTML={{ __html: externalUserMngInfoHtml }} />
+          <RenderUserContentAsHTML component="div" content={externalUserMngInfoHtml} />
         </Alert>
       )}
       {isLoading && renderTable()}
