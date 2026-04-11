@@ -3,7 +3,7 @@ import { useId } from 'react';
 import Skeleton from 'react-loading-skeleton';
 
 import { type DataFrameView, type GrafanaTheme2, textUtil, dateTimeFormat } from '@grafana/data';
-import { TextLink, useStyles2 } from '@grafana/ui';
+import { TextLink, useStyles2, RenderUserContentAsHTML } from '@grafana/ui';
 import { attachSkeleton, type SkeletonComponent } from '@grafana/ui/unstable';
 
 import { type NewsItem } from '../types';
@@ -45,7 +45,7 @@ function NewsComponent({ width, showImage, data, index }: NewsItemProps) {
             {newsItem.title}
           </TextLink>
         </h1>
-        <div className={styles.content} dangerouslySetInnerHTML={{ __html: textUtil.sanitize(newsItem.content) }} />
+        <RenderUserContentAsHTML component="div" className={styles.content} content={newsItem.content} />
       </div>
     </article>
   );
