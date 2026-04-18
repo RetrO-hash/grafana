@@ -5,6 +5,7 @@ import { type GrafanaTheme2 } from '@grafana/data';
 
 import { useStyles2 } from '../../themes/ThemeContext';
 import { Icon } from '../Icon/Icon';
+import { RenderUserContentAsHTML } from '../RenderUserContentAsHTML/RenderUserContentAsHTML';
 import { Tooltip } from '../Tooltip/Tooltip';
 
 import { TitleItem } from './TitleItem';
@@ -22,9 +23,11 @@ export function PanelDescription({ description, className }: Props) {
     const panelDescription = typeof description === 'function' ? description() : description;
 
     return (
-      <div className="panel-info-content markdown-html">
-        <div dangerouslySetInnerHTML={{ __html: panelDescription }} />
-      </div>
+      <RenderUserContentAsHTML
+        component="div"
+        className="panel-info-content markdown-html"
+        content={panelDescription}
+      />
     );
   };
 
