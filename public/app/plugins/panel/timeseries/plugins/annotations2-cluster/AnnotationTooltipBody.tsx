@@ -1,7 +1,7 @@
 import { css } from '@emotion/css';
 
 import { type GrafanaTheme2, textUtil } from '@grafana/data';
-import { Stack, Tag, useStyles2 } from '@grafana/ui';
+import { Stack, Tag, useStyles2, RenderUserContentAsHTML } from '@grafana/ui';
 
 export function AnnotationTooltipBody({
   text,
@@ -17,8 +17,8 @@ export function AnnotationTooltipBody({
   const styles = useStyles2(getStyles);
   return (
     <div className={styles.body}>
-      {title && <div dangerouslySetInnerHTML={{ __html: textUtil.sanitize(title) }}></div>}
-      {text && <div className={styles.text} dangerouslySetInnerHTML={{ __html: textUtil.sanitize(text) }} />}
+      {title && <RenderUserContentAsHTML component="div" content={title} />}
+      {text && <RenderUserContentAsHTML component="div" className={styles.text} content={text} />}
       {alertText}
       <div>
         <Stack gap={0.5} wrap={true}>

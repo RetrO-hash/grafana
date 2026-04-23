@@ -10,7 +10,7 @@ import {
   type ActionModel,
 } from '@grafana/data';
 import { t } from '@grafana/i18n';
-import { Stack, IconButton, Tag, usePanelContext, useStyles2 } from '@grafana/ui';
+import { Stack, IconButton, Tag, usePanelContext, useStyles2, RenderUserContentAsHTML } from '@grafana/ui';
 import { VizTooltipFooter } from '@grafana/ui/internal';
 import alertDef from 'app/features/alerting/state/alertDef';
 
@@ -137,7 +137,7 @@ export const AnnotationTooltip2 = ({
       </div>
 
       <div className={styles.body}>
-        {text && <div className={styles.text} dangerouslySetInnerHTML={{ __html: textUtil.sanitize(text) }} />}
+        {text && <RenderUserContentAsHTML component="div" className={styles.text} content={text} />}
         {alertText}
         <div>
           <Stack gap={0.5} wrap={true}>
