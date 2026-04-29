@@ -5,7 +5,15 @@ import { type GrafanaTheme2, PluginContextProvider, type UrlQueryMap, PluginType
 import { Trans } from '@grafana/i18n';
 import { config } from '@grafana/runtime';
 import { type PageInfoItem } from '@grafana/runtime/internal';
-import { type CellProps, type Column, InteractiveTable, Stack, useStyles2, Carousel } from '@grafana/ui';
+import {
+  RenderUserContentAsHTML,
+  type CellProps,
+  type Column,
+  InteractiveTable,
+  Stack,
+  useStyles2,
+  Carousel,
+} from '@grafana/ui';
 
 import { Changelog } from '../components/Changelog';
 import { PluginDetailsPanel } from '../components/PluginDetailsPanel';
@@ -52,11 +60,10 @@ export function PluginDetailsBody({ plugin, queryParams, pageId, info, showDetai
 
   if (pageId === PluginTabIds.OVERVIEW) {
     return (
-      <div
+      <RenderUserContentAsHTML
         className={styles.readme}
-        dangerouslySetInnerHTML={{
-          __html: plugin.details?.readme ?? 'No plugin help or readme markdown file was found',
-        }}
+        content={plugin.details?.readme ?? 'No plugin help or readme markdown file was found'}
+        component="div"
       />
     );
   }
