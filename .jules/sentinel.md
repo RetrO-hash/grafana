@@ -1,0 +1,4 @@
+## 2024-05-18 - [XSS] Replaced dangerouslySetInnerHTML with RenderUserContentAsHTML in EmptyListCTA
+**Vulnerability:** A cross-site scripting (XSS) vulnerability was identified in `public/app/core/components/EmptyListCTA/EmptyListCTA.tsx` where `dangerouslySetInnerHTML` was used to render `infoBox` content without explicit sanitization.
+**Learning:** Found that `@grafana/ui` provides a standard abstraction layer `RenderUserContentAsHTML` specifically designed for sanitizing and rendering HTML content to replace `dangerouslySetInnerHTML`.
+**Prevention:** Avoid using `dangerouslySetInnerHTML` in React code. Instead, consistently use `RenderUserContentAsHTML` from `@grafana/ui` (or `renderMarkdown` from `@grafana/data` when dealing with Markdown content) to guarantee content sanitization via DOMPurify across the application.
