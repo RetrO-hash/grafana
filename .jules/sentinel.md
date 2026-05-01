@@ -1,0 +1,4 @@
+## 2024-06-25 - [PanelDescription XSS via dangerouslySetInnerHTML]
+**Vulnerability:** Found `dangerouslySetInnerHTML` directly using an un-sanitized `panelDescription` property in `packages/grafana-ui/src/components/PanelChrome/PanelDescription.tsx`, which can lead to XSS attacks since panel descriptions can contain user-controlled input.
+**Learning:** React components that use `dangerouslySetInnerHTML` are prone to XSS if not properly sanitized. In this case, `panelDescription` is expected to have HTML content, but the input needs to be sanitized.
+**Prevention:** Use `@grafana/data`'s `textUtil.sanitize()` before passing content into `dangerouslySetInnerHTML`, or replace `dangerouslySetInnerHTML` altogether with `<RenderUserContentAsHTML>` from `@grafana/ui`.
