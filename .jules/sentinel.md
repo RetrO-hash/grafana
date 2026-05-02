@@ -1,0 +1,4 @@
+## 2024-05-18 - [Trusting Third-Party HTML]
+**Vulnerability:** External HTML content like plugins' readmes and changelogs was rendered directly to the DOM using `dangerouslySetInnerHTML`.
+**Learning:** Even if data seems somewhat safe (e.g., coming from a markdown conversion on the backend), trusting user-provided or third-party-provided data is dangerous. Content from external plugins should be treated as untrusted user input, as malicious plugins can inject payloads that cause Cross-Site Scripting (XSS).
+**Prevention:** Avoid `dangerouslySetInnerHTML` for any external content. Instead, rely on established sanitization methods like DOMPurify or `@grafana/data`'s `textUtil.sanitize()`. In the UI layer, utilize components like `@grafana/ui`'s `RenderUserContentAsHTML` to enforce sanitization systematically.
