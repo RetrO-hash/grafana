@@ -1,7 +1,7 @@
 import { css, cx } from '@emotion/css';
 
 import { type GrafanaTheme2 } from '@grafana/data';
-import { useStyles2 } from '@grafana/ui';
+import { RenderUserContentAsHTML, useStyles2 } from '@grafana/ui';
 
 interface Props {
   sanitizedHTML: string;
@@ -11,10 +11,11 @@ export const Changelog = ({ sanitizedHTML }: Props) => {
   const styles = useStyles2(getStyles);
 
   return (
-    <div
-      dangerouslySetInnerHTML={{ __html: sanitizedHTML ?? 'No changelog was found' }}
+    <RenderUserContentAsHTML
+      component="div"
+      content={sanitizedHTML ?? 'No changelog was found'}
       className={cx(styles.changelog)}
-    ></div>
+    />
   );
 };
 
