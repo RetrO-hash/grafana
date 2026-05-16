@@ -1,6 +1,7 @@
 import { css } from '@emotion/css';
 import { type MouseEvent } from 'react';
 
+import { textUtil } from '@grafana/data';
 import { selectors } from '@grafana/e2e-selectors';
 import { Trans } from '@grafana/i18n';
 import { Alert, Button, CallToActionCard, Icon, type IconName, LinkButton } from '@grafana/ui';
@@ -61,7 +62,7 @@ const EmptyListCTA = ({
         )}
         {infoBox ? (
           <Alert severity="info" title={infoBoxTitle ?? ''} className={infoBoxStyles}>
-            <div dangerouslySetInnerHTML={infoBox} />
+            <div dangerouslySetInnerHTML={{ __html: textUtil.sanitize(infoBox.__html) }} />
           </Alert>
         ) : (
           ''
