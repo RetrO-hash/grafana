@@ -3,7 +3,7 @@ import { type MouseEvent } from 'react';
 
 import { selectors } from '@grafana/e2e-selectors';
 import { Trans } from '@grafana/i18n';
-import { Alert, Button, CallToActionCard, Icon, type IconName, LinkButton } from '@grafana/ui';
+import { Alert, Button, CallToActionCard, Icon, type IconName, LinkButton, RenderUserContentAsHTML } from '@grafana/ui';
 
 export interface Props {
   title: string;
@@ -61,7 +61,7 @@ const EmptyListCTA = ({
         )}
         {infoBox ? (
           <Alert severity="info" title={infoBoxTitle ?? ''} className={infoBoxStyles}>
-            <div dangerouslySetInnerHTML={infoBox} />
+            <RenderUserContentAsHTML content={infoBox.__html} component="div" />
           </Alert>
         ) : (
           ''
