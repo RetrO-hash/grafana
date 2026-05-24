@@ -3,7 +3,7 @@ import * as React from 'react';
 
 import { renderMarkdown } from '@grafana/data';
 import { Trans, t } from '@grafana/i18n';
-import { Alert, TextLink } from '@grafana/ui';
+import { Alert, TextLink, RenderUserContentAsHTML } from '@grafana/ui';
 
 import { type CatalogPlugin } from '../types';
 
@@ -37,11 +37,10 @@ export function PluginDetailsDeprecatedWarning(props: Props): React.ReactElement
 
       {/* Additional contextual deprecation message supporting markdown */}
       {plugin.details?.statusContext && (
-        <div
+        <RenderUserContentAsHTML
+          component="div"
           className="markdown-html"
-          dangerouslySetInnerHTML={{
-            __html: renderMarkdown(plugin.details.statusContext),
-          }}
+          content={renderMarkdown(plugin.details.statusContext)}
         />
       )}
     </Alert>
