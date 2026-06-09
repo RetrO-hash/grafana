@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import * as React from 'react';
 
-import { renderMarkdown } from '@grafana/data';
+import { renderMarkdown, textUtil } from '@grafana/data';
 import { Trans, t } from '@grafana/i18n';
 import { Alert, TextLink } from '@grafana/ui';
 
@@ -40,7 +40,7 @@ export function PluginDetailsDeprecatedWarning(props: Props): React.ReactElement
         <div
           className="markdown-html"
           dangerouslySetInnerHTML={{
-            __html: renderMarkdown(plugin.details.statusContext),
+            __html: textUtil.sanitize(renderMarkdown(plugin.details.statusContext)),
           }}
         />
       )}

@@ -1,0 +1,4 @@
+## 2024-06-09 - [Sanitize dangerouslySetInnerHTML in Grafana UI components]
+**Vulnerability:** Several React components (`PanelDescription`, `Changelog`, `PluginDetailsDeprecatedWarning`, `PluginDetailsBody`) were using `dangerouslySetInnerHTML` to render markdown/HTML directly from inputs like panel descriptions, changelogs, and readmes without proper sanitization at the point of rendering, potentially exposing the UI to XSS.
+**Learning:** Even if data (like `sanitizedHTML`) is expected to be safe, applying sanitization immediately before rendering provides critical defense-in-depth against XSS. `textUtil.sanitize()` from `@grafana/data` is the standard safe utility for this.
+**Prevention:** Always wrap dynamically rendered HTML strings in `textUtil.sanitize()` before passing them to `dangerouslySetInnerHTML`.
