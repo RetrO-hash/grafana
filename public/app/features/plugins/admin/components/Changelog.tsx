@@ -1,6 +1,6 @@
 import { css, cx } from '@emotion/css';
 
-import { type GrafanaTheme2 } from '@grafana/data';
+import { type GrafanaTheme2, textUtil } from '@grafana/data';
 import { useStyles2 } from '@grafana/ui';
 
 interface Props {
@@ -12,7 +12,7 @@ export const Changelog = ({ sanitizedHTML }: Props) => {
 
   return (
     <div
-      dangerouslySetInnerHTML={{ __html: sanitizedHTML ?? 'No changelog was found' }}
+      dangerouslySetInnerHTML={{ __html: textUtil.sanitize(sanitizedHTML ?? 'No changelog was found') }}
       className={cx(styles.changelog)}
     ></div>
   );
