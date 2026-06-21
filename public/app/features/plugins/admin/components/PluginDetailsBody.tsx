@@ -1,7 +1,7 @@
 import { css } from '@emotion/css';
 import { useMemo, type JSX } from 'react';
 
-import { type GrafanaTheme2, PluginContextProvider, type UrlQueryMap, PluginType } from '@grafana/data';
+import { type GrafanaTheme2, PluginContextProvider, type UrlQueryMap, PluginType, textUtil } from '@grafana/data';
 import { Trans } from '@grafana/i18n';
 import { config } from '@grafana/runtime';
 import { type PageInfoItem } from '@grafana/runtime/internal';
@@ -55,7 +55,7 @@ export function PluginDetailsBody({ plugin, queryParams, pageId, info, showDetai
       <div
         className={styles.readme}
         dangerouslySetInnerHTML={{
-          __html: plugin.details?.readme ?? 'No plugin help or readme markdown file was found',
+          __html: textUtil.sanitize(plugin.details?.readme ?? 'No plugin help or readme markdown file was found'),
         }}
       />
     );
