@@ -8,6 +8,7 @@ import { selectors } from '@grafana/e2e-selectors';
 import { ElementSelectionContext } from '../ElementSelectionContext/ElementSelectionContext';
 
 import { PanelChrome, type PanelChromeProps } from './PanelChrome';
+import { PanelDescription } from './PanelDescription';
 
 const setup = (propOverrides?: Partial<PanelChromeProps>) => {
   const props: PanelChromeProps = {
@@ -286,4 +287,22 @@ it('does not select the panel when clicking interactive content', async () => {
 
   await user.pointer({ keys: '[MouseLeft>]', target: screen.getByText('Non-interactive') });
   expect(onSelect).toHaveBeenCalledTimes(1);
+});
+
+describe('PanelDescription', () => {
+  it('should render sanitized description', async () => {
+    const user = userEvent.setup();
+    render(<PanelDescription description="<script>alert('xss')</script>Description" />);
+
+    const trigger = screen.getByTestId('icon-info-circle');
+
+    await user.hover(trigger);
+
+    const tooltip = await screen.findByText('Description');
+    expect(tooltip).toBeInTheDocument();
+
+    const htmlContent = document.querySelector('.panel-info-content')?.innerHTML;
+    expect(htmlContent).not.toContain('<script>');
+    expect(htmlContent).toContain('Description');
+  });
 });
