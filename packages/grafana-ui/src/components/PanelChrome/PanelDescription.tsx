@@ -1,7 +1,7 @@
 import { css, cx } from '@emotion/css';
 import type { JSX } from 'react';
 
-import { type GrafanaTheme2 } from '@grafana/data';
+import { type GrafanaTheme2, textUtil } from '@grafana/data';
 
 import { useStyles2 } from '../../themes/ThemeContext';
 import { Icon } from '../Icon/Icon';
@@ -23,7 +23,7 @@ export function PanelDescription({ description, className }: Props) {
 
     return (
       <div className="panel-info-content markdown-html">
-        <div dangerouslySetInnerHTML={{ __html: panelDescription }} />
+        <div dangerouslySetInnerHTML={{ __html: textUtil.sanitize(panelDescription) }} />
       </div>
     );
   };
