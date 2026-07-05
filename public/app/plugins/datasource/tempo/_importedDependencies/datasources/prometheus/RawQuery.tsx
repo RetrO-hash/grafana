@@ -1,7 +1,7 @@
 import { css, cx } from '@emotion/css';
 import Prism, { type Grammar } from 'prismjs';
 
-import { type GrafanaTheme2 } from '@grafana/data';
+import { type GrafanaTheme2, textUtil } from '@grafana/data';
 import { useTheme2 } from '@grafana/ui';
 
 export interface Props {
@@ -21,7 +21,7 @@ export function RawQuery({ query, lang, className }: Props) {
     <div
       className={cx(styles.editorField, 'prism-syntax-highlight', className)}
       aria-label="selector"
-      dangerouslySetInnerHTML={{ __html: highlighted }}
+      dangerouslySetInnerHTML={{ __html: textUtil.sanitize(highlighted) }}
     />
   );
 }
